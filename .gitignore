@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model checkpoints and training outputs
+languagelm_banglat5/
+checkpoint-*/
+pytorch_model.bin
+model.safetensors
+*.ckpt
+
+# Local outputs / generated evaluation files
+languagelm_evaluation_results.csv
+languagelm_native_speaker_review.csv
+
+# Secrets
+.env
+.env.*
+*.pem
