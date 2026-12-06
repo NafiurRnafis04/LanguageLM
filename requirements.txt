@@ -1,0 +1,11 @@
+transformers==4.57.3
+datasets
+accelerate
+sentencepiece
+sacrebleu
+gradio
+scikit-learn
+pandas==2.2.3
+protobuf==7.36.1
+numpy
+torch
