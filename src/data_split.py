@@ -1,17 +1,3 @@
-"""
-LanguageLM — Day 02
-Leakage-safe train / validation / test splitting for parallel dialect data.
-
-Expected wide-format CSV columns:
-standard_bangla, sylheti, chittagonian, noakhali, barishali
-
-Important:
-- Rows sharing the same normalized Standard Bangla sentence are kept in one split.
-- This prevents the same source sentence from appearing in both train and evaluation.
-- The script creates row-level CSVs. Directional examples are generated later,
-  separately inside each split, so no source sentence crosses split boundaries.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -33,7 +19,6 @@ REQUIRED_COLUMNS = [
 
 
 def normalize_group_text(value: Any) -> str:
-    """Normalize whitespace for grouping; do not alter the saved sentence text."""
     if pd.isna(value):
         return ""
     return re.sub(r"\s+", " ", str(value)).strip()
