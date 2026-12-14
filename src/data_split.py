@@ -30,7 +30,7 @@ def _group_split(
     test_fraction: float,
     seed: int,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Return (remaining, held_out), keeping complete groups together."""
+   
     if frame.empty:
         raise ValueError("Cannot split an empty dataset.")
 
@@ -55,13 +55,7 @@ def split_parallel_dataset(
     validation_size: float = 0.15,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """
-    Create train.csv, validation.csv, and test.csv.
-
-    test_size and validation_size are fractions of the complete dataset.
-    The validation split is drawn from the remaining data after test is held out.
-    Grouping is based on normalized Standard Bangla source sentences.
-    """
+   
     if not 0 < test_size < 1:
         raise ValueError("test_size must be between 0 and 1.")
     if not 0 < validation_size < 1:
@@ -91,8 +85,7 @@ def split_parallel_dataset(
             + ". Fix or review these rows before splitting."
         )
 
-    # Group identical source sentences together. This also supports a future
-    # long-format dataset with multiple accepted dialect references per source.
+   
     groups = data["standard_bangla"].map(normalize_group_text)
     if (groups == "").any():
         raise ValueError("Empty Standard Bangla source sentence found.")
@@ -101,7 +94,7 @@ def split_parallel_dataset(
     if unique_groups < 3:
         raise ValueError("At least 3 unique source sentences are needed to split.")
 
-    # Hold out test first. Then take validation from the remaining portion.
+    
     remaining, test = _group_split(
         data, groups, test_fraction=test_size, seed=seed
     )
