@@ -1,19 +1,3 @@
-"""
-LanguageLM — Day 03
-Evaluate saved model predictions using corpus BLEU and chrF.
-
-Required prediction CSV columns:
-model,dialect,direction,reference,prediction
-
-Example direction values:
-standard_to_sylheti, sylheti_to_standard
-
-Keep all systems in the same CSV and identify them in `model`, e.g.
-banglat5_zero_shot, banglat5_finetuned, lexicon, hybrid.
-
-These metrics measure text overlap only. They do not prove dialect
-authenticity, meaning preservation, or naturalness. Use native-speaker review.
-"""
 
 from __future__ import annotations
 
