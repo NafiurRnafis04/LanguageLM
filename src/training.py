@@ -1,20 +1,3 @@
-"""
-LanguageLM — Day 05
-Version-tolerant Seq2Seq training helpers for BanglaT5.
-
-Provides:
-- TrainingArguments with epoch-level validation and checkpoint saving.
-- Best-checkpoint restoration using eval_loss.
-- Early stopping.
-- A Seq2SeqTrainer with compatibility handling for tokenizer /
-  processing_class across Transformers versions.
-
-IMPORTANT:
-Pass a VALIDATION dataset as eval_dataset. Never use the final test set
-for early stopping, hyperparameter selection, or best-checkpoint selection.
-Keep the test set untouched until final evaluation.
-"""
-
 from __future__ import annotations
 
 import inspect
