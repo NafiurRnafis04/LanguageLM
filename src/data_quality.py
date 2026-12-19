@@ -61,8 +61,6 @@ def build_row_flags(df: pd.DataFrame) -> pd.DataFrame:
             dialect_norm.ne("") & dialect_norm.duplicated(keep=False)
         )
 
-    # Identical strings across dialect columns are flagged for review only.
-    # Some short/common phrases may legitimately be identical across dialects.
     identical_values = []
     for _, row in df.iterrows():
         values = [normalize_text(row[col]) for col in DIALECT_COLUMNS]
