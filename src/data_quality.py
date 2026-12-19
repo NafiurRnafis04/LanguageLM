@@ -1,14 +1,3 @@
-#!/usr/bin/env python3
-"""
-LanguageLM Day 06: Dataset quality and dialect coverage analyzer.
-
-This tool audits a parallel dataset with these columns:
-standard_bangla, sylheti, chittagonian, noakhali, barishali
-
-It does not decide whether a dialect translation is linguistically correct.
-Flags are review signals for a human/native-speaker reviewer, not automatic errors.
-"""
-
 from __future__ import annotations
 
 import argparse
