@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-"""LanguageLM Day 07: build bidirectional translation pairs from a wide CSV."""
 from __future__ import annotations
 
 import argparse
