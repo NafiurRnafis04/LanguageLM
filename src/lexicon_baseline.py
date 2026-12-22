@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-"""LanguageLM Day 08: transparent word-level dialect lexicon baseline."""
 from __future__ import annotations
 import argparse, sys
 from pathlib import Path
