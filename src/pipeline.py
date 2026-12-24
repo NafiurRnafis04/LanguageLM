@@ -1,21 +1,3 @@
-#!/usr/bin/env python3
-"""
-LanguageLM Day 09: orchestrate the Day 06-08 data pipeline.
-
-Expected repository layout:
-  src/data_quality.py
-  src/translation_pairs.py
-  src/lexicon_baseline.py
-  data/languagelm_dataset.csv
-  data/dialect_lexicon.csv   (reviewed mappings; required unless skipped)
-
-Run from repository root:
-  python src/pipeline.py --input data/languagelm_dataset.csv \
-      --lexicon data/dialect_lexicon.csv
-
-Use --skip-baseline to run audit + pair building without a reviewed lexicon.
-"""
-
 from __future__ import annotations
 
 import argparse
