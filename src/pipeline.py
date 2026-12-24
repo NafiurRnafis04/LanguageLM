@@ -40,11 +40,8 @@ def run_pipeline(
     lexicon_csv = lexicon_csv.resolve()
     output_dir = output_dir.resolve()
 
-    # Stage 1: audit the original wide-format dataset.
     quality_dir = output_dir / "quality"
     quality_summary = data_quality.run_audit(input_csv, quality_dir)
-
-    # Stage 2: build forward/reverse examples from the same source dataset.
     pairs_csv = output_dir / "translation_pairs.csv"
     pair_summary_json = output_dir / "pair_builder_summary.json"
     pair_summary = pair_builder.run_builder(
@@ -78,8 +75,6 @@ def run_pipeline(
         },
     }
 
-    # Stage 3: baseline prediction generation is optional until a human-reviewed
-    # lexicon is available. An empty template is not treated as useful coverage.
     if skip_baseline:
         result["stages"]["lexicon_baseline"] = {
             "status": "skipped",
