@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-"""LanguageLM Day 10: analyze saved translation predictions (does not run a model)."""
 from __future__ import annotations
 import argparse
 import json
